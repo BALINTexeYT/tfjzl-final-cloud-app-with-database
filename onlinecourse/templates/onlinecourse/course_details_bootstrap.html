@@ -81,12 +81,12 @@
                         {% for question in course.question_set.all %}
                             <fieldset class="card question-card mb-3">
                                 <div class="card-body">
-                                    <legend class="h5 mb-3">{{ forloop.counter }}. {{ question.content }}</legend>
+                                    <legend class="h5 mb-3">{{ forloop.counter }}. {{ question.question_text }}</legend>
                                     <p class="small text-muted">{{ question.grade }} point{{ question.grade|pluralize }}</p>
                                     {% for choice in question.choice_set.all %}
                                         <label class="choice-label" for="choice-{{ choice.id }}">
                                             <input id="choice-{{ choice.id }}" type="checkbox" name="choice_{{ choice.id }}" value="{{ choice.id }}">
-                                            <span class="ml-2">{{ choice.content }}</span>
+                                            <span class="ml-2">{{ choice.choice_text }}</span>
                                         </label>
                                     {% empty %}
                                         <p class="text-muted">No answer choices are available for this question yet.</p>
