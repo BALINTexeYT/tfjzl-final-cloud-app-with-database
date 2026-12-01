@@ -101,7 +101,7 @@ class Enrollment(models.Model):
 class Question(models.Model):
     """An assessed question attached to one course."""
     course = models.ForeignKey(Course, on_delete=models.CASCADE)
-    content = models.CharField(max_length=200)
+    question_text = models.CharField(max_length=200)
     grade = models.IntegerField(default=50)
     order = models.PositiveIntegerField(default=0)
 
@@ -109,7 +109,7 @@ class Question(models.Model):
         ordering = ["order", "id"]
 
     def __str__(self):
-        return "Question: " + self.content
+        return "Question: " + self.question_text
 
     def is_get_score(self, selected_ids):
         """Award this question's points only when every correct choice is selected."""
@@ -120,14 +120,14 @@ class Question(models.Model):
 class Choice(models.Model):
     """A selectable answer for a question."""
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
-    content = models.CharField(max_length=200)
+    choice_text = models.CharField(max_length=200)
     is_correct = models.BooleanField(default=False)
 
     class Meta:
         ordering = ["id"]
 
     def __str__(self):
-        return self.content
+        return self.choice_text
 
 
 class Submission(models.Model):
