@@ -46,7 +46,7 @@
             <article class="card question-result mb-3">
                 <div class="card-body">
                     <div class="d-flex flex-column flex-sm-row justify-content-between">
-                        <h3 class="h5">{{ forloop.counter }}. {{ result.question.content }}</h3>
+                        <h3 class="h5">{{ forloop.counter }}. {{ result.question.question_text }}</h3>
                         {% if result.is_correct %}
                             <span class="badge badge-success align-self-start">Correct · {{ result.earned_grade|floatformat:-2 }}/{{ result.question.grade|floatformat:-2 }} points</span>
                         {% else %}
@@ -56,7 +56,7 @@
                     <ul class="list-group list-group-flush mt-3">
                         {% for feedback in result.choice_feedback %}
                             <li class="list-group-item px-0 d-flex flex-column flex-sm-row justify-content-between">
-                                <span class="{% if feedback.status == 'correct_selected' %}correct-answer{% elif feedback.status == 'correct_missed' %}text-warning{% elif feedback.status == 'incorrect_selected' %}incorrect-answer{% else %}text-muted{% endif %}">{{ feedback.choice.content }}</span>
+                                <span class="{% if feedback.status == 'correct_selected' %}correct-answer{% elif feedback.status == 'correct_missed' %}text-warning{% elif feedback.status == 'incorrect_selected' %}incorrect-answer{% else %}text-muted{% endif %}">{{ feedback.choice.choice_text }}</span>
                                 <span class="small {% if feedback.status == 'correct_selected' %}correct-answer{% elif feedback.status == 'correct_missed' %}text-warning{% elif feedback.status == 'incorrect_selected' %}incorrect-answer{% else %}text-muted{% endif %}">{{ feedback.message }}</span>
                             </li>
                         {% empty %}
