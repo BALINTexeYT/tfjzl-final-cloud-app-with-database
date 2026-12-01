@@ -10,13 +10,13 @@ class LessonInline(admin.StackedInline):
 class QuestionInline(admin.StackedInline):
     model = Question
     extra = 2
-    fields = ("content", "grade", "order")
+    fields = ("question_text", "grade", "order")
 
 
 class ChoiceInline(admin.StackedInline):
     model = Choice
     extra = 2
-    fields = ("content", "is_correct")
+    fields = ("choice_text", "is_correct")
 
 
 # Register your models here.
@@ -34,16 +34,16 @@ class LessonAdmin(admin.ModelAdmin):
 @admin.register(Question)
 class QuestionAdmin(admin.ModelAdmin):
     inlines = [ChoiceInline]
-    list_display = ("content", "course", "grade", "order")
+    list_display = ("question_text", "course", "grade", "order")
     list_filter = ("course",)
-    search_fields = ("content", "course__name")
+    search_fields = ("question_text", "course__name")
 
 
 @admin.register(Choice)
 class ChoiceAdmin(admin.ModelAdmin):
-    list_display = ("content", "question", "is_correct")
+    list_display = ("choice_text", "question", "is_correct")
     list_filter = ("is_correct", "question__course")
-    search_fields = ("content", "question__content")
+    search_fields = ("choice_text", "question__question_text")
 
 
 @admin.register(Submission)
