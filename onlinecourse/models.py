@@ -94,10 +94,52 @@ class Enrollment(models.Model):
     mode = models.CharField(max_length=5, choices=COURSE_MODES, default=AUDIT)
     rating = models.FloatField(default=5.0)
 
+    def __str__(self):
+        return f"{self.user.username} — {self.course.name}"
 
-# One enrollment could have multiple submission
-# One submission could have multiple choices
-# One choice could belong to multiple submissions
-#class Submission(models.Model):
-#    enrollment = models.ForeignKey(Enrollment, on_delete=models.CASCADE)
-#    choices = models.ManyToManyField(Choice)
+
+class Question(models.Model):
+    """An assessed question attached to one course."""
+    course = models.ForeignKey(Course, on_delete=models.CASCADE)
+    content = models.CharField(max_length=200)
+    grade = models.IntegerField(default=50)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return "Question: " + self.content
+
+    def is_get_score(self, selected_ids):
+        """Award this question's points only when every correct choice is selected."""
+        correct_ids = set(self.choice_set.filter(is_correct=True).values_list("id", flat=True))
+        return bool(correct_ids) and correct_ids == {int(choice_id) for choice_id in selected_ids}
+
+
+class Choice(models.Model):
+    """A selectable answer for a question."""
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    content = models.CharField(max_length=200)
+    is_correct = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["id"]
+
+    def __str__(self):
+        return self.content
+
+
+class Submission(models.Model):
+    """One attempt by an enrolled learner; selected answers are saved as choices."""
+    enrollment = models.ForeignKey(
+        Enrollment, on_delete=models.CASCADE, related_name="submissions"
+    )
+    choices = models.ManyToManyField(Choice, related_name="submissions", blank=True)
+    submitted_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-submitted_at", "-id"]
+
+    def __str__(self):
+        return f"{self.enrollment.user.username} — {self.enrollment.course.name} — {self.submitted_at:%Y-%m-%d %H:%M}"
