@@ -105,5 +105,16 @@
 </main>
 <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Keep the exam toggle usable if the optional CDN scripts are unavailable.
+    const examToggle = document.querySelector('[data-target="#exam"]');
+    const examPanel = document.getElementById('exam');
+    if (examToggle && examPanel && (!window.jQuery || !window.jQuery.fn.collapse)) {
+        examToggle.addEventListener('click', () => {
+            const expanded = examPanel.classList.toggle('show');
+            examToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        });
+    }
+</script>
 </body>
 </html>
